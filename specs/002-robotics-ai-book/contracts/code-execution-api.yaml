@@ -1,0 +1,118 @@
+# API Contract: Interactive Code Execution Service
+
+## Purpose
+This API enables users to execute code examples within the Robotics AI Book, supporting interactive learning experiences.
+
+## Endpoints
+
+### POST /api/code/execute
+Execute a code snippet and return the output.
+
+#### Request
+```json
+{
+  "code": "string, the code to execute",
+  "language": "string, programming language (python, cpp, etc.)",
+  "dependencies": ["array of strings, required libraries"],
+  "timeout": "integer, maximum execution time in seconds (optional, default: 10)"
+}
+```
+
+#### Response (Success)
+```json
+{
+  "success": true,
+  "output": "string, stdout from execution",
+  "errors": "string, stderr from execution (if any)",
+  "executionTime": "integer, actual execution time in ms"
+}
+```
+
+#### Response (Error)
+```json
+{
+  "success": false,
+  "error": "string, error message",
+  "errorCode": "string, error classification"
+}
+```
+
+#### Example Request
+```json
+{
+  "code": "print('Hello, Robotics World!')",
+  "language": "python",
+  "dependencies": []
+}
+```
+
+#### Example Response
+```json
+{
+  "success": true,
+  "output": "Hello, Robotics World!\n",
+  "errors": "",
+  "executionTime": 15
+}
+```
+
+### GET /api/chapter/{slug}
+Retrieve chapter content with associated code examples and media.
+
+#### Path Parameters
+- `slug`: string, the URL-friendly identifier for the chapter
+
+#### Response
+```json
+{
+  "slug": "string, chapter identifier",
+  "title": "string, chapter title",
+  "content": "string, markdown content",
+  "order": "integer, position in the book",
+  "category": "string, topic category",
+  "prerequisites": ["array of strings, prerequisite chapter slugs"],
+  "learningObjectives": ["array of strings, what to learn"],
+  "codeExamples": [
+    {
+      "id": "string, unique identifier",
+      "title": "string, brief description",
+      "language": "string, programming language",
+      "code": "string, the actual code",
+      "description": "string, explanation of the example",
+      "expectedOutput": "string, expected result",
+      "dependencies": ["array of strings, required libraries"]
+    }
+  ],
+  "media": [
+    {
+      "mediaId": "string, unique identifier",
+      "type": "string, image|video|interactive|diagram",
+      "url": "string, path to media file",
+      "altText": "string, description for accessibility",
+      "caption": "string, descriptive text"
+    }
+  ]
+}
+```
+
+### POST /api/ai/ask
+Submit a question to the AI assistant about the book content.
+
+#### Request
+```json
+{
+  "question": "string, the user's question",
+  "chapterSlug": "string, current chapter (optional)",
+  "userId": "string, user identifier (optional)"
+}
+```
+
+#### Response
+```json
+{
+  "answer": "string, the AI's response",
+  "confidence": "float, confidence score between 0 and 1",
+  "relevantChapters": ["array of strings, related chapter slugs"],
+  "followUpQuestions": ["array of strings, suggested follow-up questions"]
+}
+```

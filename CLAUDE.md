@@ -208,3 +208,12 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Markdown, MDX, JavaScript/Node.js (for Docusaurus) + Docusaurus v2, React, Node.js 18+, npm/yarn package managers (001-physical-ai-humanoid-book)
+- Git repository with markdown files, GitHub Pages for hosting (001-physical-ai-humanoid-book)
+- JavaScript/Node.js (for Docusaurus), Python 3.9+ (for backend services) + Docusaurus v2, React, Node.js 18+, npm/yarn package managers, potentially Jupyter notebooks for interactive code execution (002-robotics-ai-book)
+- Markdown files for content, potentially SQLite for user progress tracking (if needed) (002-robotics-ai-book)
+
+## Recent Changes
+- 001-physical-ai-humanoid-book: Added Markdown, MDX, JavaScript/Node.js (for Docusaurus) + Docusaurus v2, React, Node.js 18+, npm/yarn package managers
